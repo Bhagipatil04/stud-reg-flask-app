@@ -28,7 +28,7 @@ DB_CONFIG = {
     "host": os.environ.get("DB_HOST", "localhost"),
     "port": int(os.environ.get("DB_PORT", "3306")),
     "user": os.environ.get("DB_USER", "flaskuser"),
-    "password": os.environ.get("DB_PASSWORD", "StrongPass123!"),
+    "password": os.environ.get("DB_PASSWORD", "StrongPass123"),
     "database": os.environ.get("DB_NAME", "student_db"),
     "cursorclass": pymysql.cursors.DictCursor,
     "connect_timeout": 5,
