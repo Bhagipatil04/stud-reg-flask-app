@@ -1,78 +1,125 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Registered Students</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Students</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
-  <div class="container wide">
-    <header>
-      <div>
-        <h1>Registered Students</h1>
-        <p class="subtitle">Total records: <strong>{{ students|length }}</strong></p>
-      </div>
-      <nav>
-        <a href="{{ url_for('index') }}">Register</a>
-        <a href="{{ url_for('view_students') }}" class="active">View Students</a>
-      </nav>
+
+<div class="container wide">
+
+    <header class="students-header">
+        <div>
+            <h1>Registered Students</h1>
+            <p class="subtitle">
+                Total records:
+                <strong>{{ students|length }}</strong>
+            </p>
+        </div>
+
+        <nav>
+            <a href="{{ url_for('index') }}">Register</a>
+            <a href="{{ url_for('view_students') }}" class="active">
+                View Students
+            </a>
+        </nav>
     </header>
 
     {% with messages = get_flashed_messages(with_categories=true) %}
-      {% if messages %}
-        {% for category, message in messages %}
-          <div class="alert alert-{{ category }}" role="alert">{{ message }}</div>
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
         {% endfor %}
-      {% endif %}
+        {% endif %}
     {% endwith %}
 
     <div class="card table-wrap">
-      {% if students %}
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Phone</th>
-              <th>Course</th>
-              <th>Address</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for s in students %}
-              <tr>
-                <td>{{ s.id }}</td>
-                <td>{{ s.name }}</td>
-                <td>{{ s.email }}</td>
-                <td>{{ s.phone }}</td>
-                <td>{{ s.course }}</td>
-                <td>{{ s.address }}</td>
-                <td class="actions-cell">
-                  <a href="{{ url_for('edit_student', student_id=s.id) }}" class="btn-sm btn-edit">Edit</a>
-                  <form
-                    action="{{ url_for('delete_student', student_id=s.id) }}"
-                    method="POST"
-                    class="inline-form"
-                    data-name="{{ s.name }}"
-                    onsubmit="return confirm('Delete student ' + this.dataset.name + '?');"
-                  >
-                    <button type="submit" class="btn-sm btn-delete">Delete</button>
-                  </form>
-                </td>
-              </tr>
-            {% endfor %}
-          </tbody>
+
+        {% if students %}
+
+        <table class="students-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email Address</th>
+                    <th>Phone</th>
+                    <th>Course</th>
+                    <th>Address</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for s in students %}
+
+                <tr>
+                    <td>{{ s.id }}</td>
+                    <td class="student-name">{{ s.name }}</td>
+                    <td>{{ s.email }}</td>
+                    <td>{{ s.phone }}</td>
+                    <td>{{ s.course }}</td>
+                    <td>{{ s.address }}</td>
+
+                    <td class="actions-cell">
+
+                        <a href="{{ url_for('edit_student', student_id=s.id) }}"
+                           class="btn-sm btn-edit">
+                            Edit
+                        </a>
+
+                        <form
+                            action="{{ url_for('delete_student', student_id=s.id) }}"
+                            method="POST"
+                            class="inline-form"
+                            data-name="{{ s.name }}"
+                            onsubmit="return confirm('Delete student ' + this.dataset.name + '?');">
+
+                            <button type="submit" class="btn-sm btn-delete">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
         </table>
-      {% else %}
+
+        {% else %}
+
         <p class="empty">
-          No students registered yet.
-          <a href="{{ url_for('index') }}">Register the first student</a>.
+            No students registered yet.
+            <a href="{{ url_for('index') }}">
+                Register the first student
+            </a>.
         </p>
-      {% endif %}
+
+        {% endif %}
+
     </div>
-  </div>
+
+    <a href="{{ url_for('index') }}" class="back-link">
+        ← Back to Registration
+    </a>
+
+</div>
+
 </body>
 </html>
+
